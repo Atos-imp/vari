@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Atos Variedades - Catálogo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { primary: tailwind.colors.emerald } } }
+        }
+
+        function mostrarCategoria(nome, btn) {
+            document.querySelectorAll('.categoria-div').forEach(div => div.classList.add('hidden'));
+            document.getElementById('cat-' + nome).classList.remove('hidden');
+
+            document.querySelectorAll('.btn-aba').forEach(b => {
+                b.classList.remove('bg-primary-600', 'text-white', 'shadow-md');
+                b.classList.add('bg-white', 'text-gray-600');
+            });
+            btn.classList.add('bg-primary-600', 'text-white', 'shadow-md');
+            btn.classList.remove('bg-white', 'text-gray-600');
+
+            // Scroll suave para o topo ao trocar categoria no celular
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+    <style>
+        /* Imagem Responsiva */
+        .img-container { 
+            width: 100%; 
+            height: 220px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background-color: #fff; 
+            overflow: hidden; 
+        }
+        .product-image { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+        /* Menu de abas deslizante (Estilo App) */
+        .tabs-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 16px;
+        }
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        /* Toque suave no celular */
+        .btn-aba { transition: all 0.2s active:scale-95; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 overflow-x-hidden">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🎁</span>
+                <h1 class="text-xl font-bold tracking-tight text-primary-700">Atos Variedades</h1>
+            </div>
+            <span class="bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase">Online</span>
+        </div>
+
+        <div class="bg-primary-600 text-white text-center py-1.5 text-[11px] font-bold uppercase tracking-wide">
+            🚀 Entrega GRÁTIS em Imperatriz!
+        </div>
+
+        <nav class="bg-white border-b border-gray-100">
+            <div class="tabs-container">
+                
+                <button onclick="mostrarCategoria('CARREGADORES', this)" 
+                        class="btn-aba whitespace-nowrap px-5 py-2 rounded-full border border-gray-200 text-sm font-bold transition-all
+                        bg-primary-600 text-white shadow-md">
+                    CARREGADORES
+                </button>
+                
+                <button onclick="mostrarCategoria('GARRAFAS', this)" 
+                        class="btn-aba whitespace-nowrap px-5 py-2 rounded-full border border-gray-200 text-sm font-bold transition-all
+                        bg-white text-gray-600">
+                    GARRAFAS
+                </button>
+                
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4">
+        
+        <div id="cat-CARREGADORES" class="categoria-div ">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="https://a-static.mlcdn.com.br/%7Bw%7Dx%7Bh%7D/carregador-turbo-usb-c-30w-pd-cabo-tipo-c-reforcado-lehmox/ideallcell/mlbu3275585702/cdcc285813935ec96b4600bca95f8d01.jpeg" alt="Carregador Turbo USB-C 30W " class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Carregador Turbo USB-C 30W </h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2"> PD + Cabo Tipo C Reforçado - Lehmox</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 30,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Carregador Turbo USB-C 30W * no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_831041-MLB109311807423_032026-O.webp" alt="Carregador Turbo USB-C 50W " class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Carregador Turbo USB-C 50W </h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">6x Mais Rapido</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 35,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Carregador Turbo USB-C 50W * no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="file:///C:/Users/atosg/OneDrive/%C3%81rea%20de%20Trabalho/Carregador%20r%C3%A1pido%20LE.png" alt="Carregador de Parede Lehmox LE-481" class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Carregador de Parede Lehmox LE-481</h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">IOS para Iphone Carga Rápida Branco</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 20,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Carregador de Parede Lehmox LE-481* no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="https://images.kabum.com.br/produtos/fotos/sync_mirakl/607015/Carregador-Kaidi-Kd-607a-2-Entradas-USB-12w_1719879011_gg.jpg" alt="Carregador de Tomada Rápido Kaidi 2.4A" class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Carregador de Tomada Rápido Kaidi 2.4A</h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">2 Entradas USB + Cabo Micro USB KD-607S</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 25,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Carregador de Tomada Rápido Kaidi 2.4A* no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_2X_822780-MLA108439634639_032026-F.webp" alt="Carregador De Parede Turbo Super Rápido Kaidi" class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Carregador De Parede Turbo Super Rápido Kaidi</h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">Cabo Micro USB V8 Android 3usb Cor Branco KD-606s</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 35,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Carregador De Parede Turbo Super Rápido Kaidi* no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="https://down-br.img.susercontent.com/file/sg-11134201-821fz-mgqo6wmfgv0v27@resize_w900_nl.webp" alt="Carregador de Tomada Kaidi KD-109A para iPhone" class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Carregador de Tomada Kaidi KD-109A para iPhone</h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">Cabo Rápido Premium Seguro e Alta Durabilidade</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 30,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Carregador de Tomada Kaidi KD-109A para iPhone* no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="file:///C:/Users/atosg/OneDrive/%C3%81rea%20de%20Trabalho/image-Photoroom%20(9).png" alt="Garrafa Infantil Térmica Tabuada" class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Garrafa Infantil Térmica Tabuada</h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">Interativa Educacional com Cores e Números e Contas Giratórias 360</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 60,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Garrafa Infantil Térmica Tabuada* no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div id="cat-GARRAFAS" class="categoria-div hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group">
+
+                    <div class="img-container">
+                        <img src="https://photos.fife.usercontent.google.com/pw/AP1GczPIGzLR2w2GUyrMWkjEPsBHKHEeO5Txo8rwIb9JKgdgWCe2oP6Vzjk=w556-h496-s-no-gm?authuser=0" alt="Garrafa Infantil Térmica Tabuada" class="product-image">
+                    </div>
+
+                    <div class="p-4 flex-grow">
+                        <h2 class="font-bold text-base text-gray-900 leading-tight">Garrafa Infantil Térmica Tabuada</h2>
+                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">Interativa Educacional com Cores e Números e Contas Giratórias 360</p>
+
+                        <div class="mt-3">
+                            <span class="text-[10px] text-gray-400 block uppercase font-bold">À vista</span>
+                            <p class="text-primary-600 font-black text-xl">R$ 60,00</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0">
+                        <a href="https://wa.me/5599988887766?text=Olá! 👋 Vi o produto *Garrafa Infantil Térmica Tabuada* no catálogo." 
+                           target="_blank"
+                           class="w-full flex items-center justify-center gap-2 rounded-xl bg-green-500 py-3.5 text-sm font-bold text-white active:bg-green-700 transition-colors">
+                           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.001 5.45-4.436 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.263-1.643a11.822 11.822 0 005.783 1.503h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                           Pedir agora
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+    </main>
+
+    <footer class="p-8 text-center text-gray-400 text-[10px] uppercase tracking-widest font-bold">
+        Atos Variedades • Catálogo Digital
+    </footer>
+</body>
+</html>
